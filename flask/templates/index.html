@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{% block title %} PewPew Database Tables {% endblock %}</h1>
+
+    <form method="post" action="{{ url_for('start') }}" style="display:inline;">
+        <button type="submit">Start</button>
+    </form>
+    <form method="post" action="{{ url_for('stop') }}" style="display:inline;">
+        <button type="submit">Stop</button>
+    </form>
+    <br><br>
+
+    <h2>Test</h2> 
+    <table>
+        <thead>
+            <tr>
+                {% if pewpew_test and pewpew_test[0] %}
+                    {% for i in range(pewpew_test[0]|length) %}
+                        <th>Column {{ i + 1 }}</th>
+                    {% endfor %}
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in pewpew_test %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2> Game Stop </h2>
+    <table>
+        <tbody>
+            {% for row in pewpew_stop %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+ <h2>Game Start </h2>
+    <table>
+        <tbody>
+            {% for row in pewpew_start %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>   
+    <h2>Game Time</h2>
+
+    <table>
+        <tbody>
+            {% for row in pewpew_time %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Status / IP </h2>
+    <table>
+        <tbody>
+            {% for row in pewpew_status %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Team 1 | First int = Time shot | Second int = Life</h2>
+    <table>
+        <tbody>
+            {% for row in pewpew_team1  %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Team 2 | First int = Time shot | Second int = Life</h2>
+    <table>
+        <tbody>
+            {% for row in pewpew_team2 %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
